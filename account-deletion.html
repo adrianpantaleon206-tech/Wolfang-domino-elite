@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b2c">
+    <title>Eliminar cuenta | Wolfang Dominó</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Wolfang inicio">
+        <img class="brand-mark" src="/logo.png" alt="" aria-hidden="true">
+        <span>WOLFANG <small>DOMINÓ</small></span>
+      </a>
+    </header>
+    <main class="legal-page">
+      <article class="legal-card">
+        <p class="eyebrow">GESTIÓN DE CUENTA</p>
+        <h1>Eliminar cuenta</h1>
+        <p>Puedes solicitar la eliminación de tu cuenta desde la app o la web:</p>
+        <ol>
+          <li><a href="/">Abre Wolfang Dominó</a> e inicia sesión con la cuenta que deseas eliminar.</li>
+          <li>En la sección de cuenta, escribe tu contraseña, marca la confirmación y pulsa <strong>Eliminar cuenta</strong>.</li>
+          <li>La eliminación es permanente. Se borran el perfil y las partidas guardadas; el historial competitivo que se conserva queda anonimizado.</li>
+        </ol>
+        <p>Por seguridad, primero debe terminar cualquier partida en línea en curso. Si no puedes iniciar sesión, usa este formulario. No escribas tu contraseña. El equipo verificará la identidad antes de procesar la solicitud; enviarlo no elimina la cuenta automáticamente.</p>
+        <form id="account-deletion-request-form" class="auth-form deletion-request-form">
+          <label>Nombre de usuario
+            <input name="username" minlength="3" maxlength="40" autocomplete="username" required>
+          </label>
+          <label>Correo de la cuenta
+            <input name="email" type="email" maxlength="254" autocomplete="email" required>
+          </label>
+          <div class="auth-actions">
+            <button class="button button-primary" type="submit">Enviar solicitud</button>
+          </div>
+          <p id="account-deletion-request-message" class="account-message" aria-live="polite"></p>
+        </form>
+        <p>{{PRIVACY_CONTACT}}</p>
+        <p class="legal-links"><a href="/privacy">Política de privacidad</a> <span>·</span> <a href="/">Volver a Wolfang Dominó</a></p>
+      </article>
+    </main>
+    <footer class="footer">WOLFANG <span>·</span> DOMINÓ</footer>
+    <script>
+      const requestForm = document.getElementById("account-deletion-request-form");
+      const requestMessage = document.getElementById("account-deletion-request-message");
+      requestForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        requestMessage.textContent = "";
+        const formData = new FormData(requestForm);
+        const button = requestForm.querySelector("button[type=submit]");
+        button.disabled = true;
+        try {
+          const response = await fetch("/api/privacy/account-deletion", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              username: formData.get("username"),
+              email: formData.get("email"),
+            }),
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
+          requestMessage.textContent = result.message;
+          requestForm.reset();
+        } catch (error) {
+          requestMessage.textContent = error.message;
+        } finally {
+          button.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

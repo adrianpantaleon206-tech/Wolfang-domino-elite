@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b2c">
+    <title>Privacidad | Wolfang Dominó</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Wolfang inicio">
+        <img class="brand-mark" src="/logo.png" alt="" aria-hidden="true">
+        <span>WOLFANG <small>DOMINÓ</small></span>
+      </a>
+    </header>
+    <main class="legal-page">
+      <article class="legal-card">
+        <p class="eyebrow">WOLFANG DOMINÓ</p>
+        <h1>Política de privacidad</h1>
+        <p class="legal-updated">Actualizada el 29 de noviembre de 2026</p>
+
+        <h2>Quién opera el servicio</h2>
+        <p>Responsable: {{PRIVACY_OPERATOR}}. País: {{PRIVACY_COUNTRY}}. Para consultas de privacidad, usa el contacto indicado al final de esta página.</p>
+
+        <h2>Datos que tratamos</h2>
+        <ul>
+          <li>Cuenta: nombre de usuario, correo electrónico, estado de verificación y una contraseña protegida mediante hash. No guardamos la contraseña en texto legible.</li>
+          <li>Juego: ajustes, puntuaciones, resultados, movimientos e historial de partidas; estadísticas asociadas a la cuenta; y partidas guardadas y su visibilidad.</li>
+          <li>Seguridad: tokens de sesión almacenados como hash y datos temporales de verificación de correo. El código de verificación vence en 10 minutos y su hash se guarda, no el código legible.</li>
+          <li>Datos técnicos: la dirección de conexión se usa temporalmente para limitar intentos y proteger el servicio. El proveedor de alojamiento puede generar sus propios registros técnicos.</li>
+        </ul>
+
+        <h2>Para qué se usan</h2>
+        <p>Usamos estos datos para crear y proteger cuentas, verificar correos, conectar partidas en línea, guardar partidas y mostrar estadísticas y el ranking. La cookie esencial <code>wolfang_session</code> mantiene la sesión hasta siete días; está marcada como HttpOnly y SameSite. La web no integra publicidad ni herramientas de analítica.</p>
+        <p>El navegador conserva temporalmente el correo pendiente de verificación en el almacenamiento de sesión para completar ese proceso.</p>
+
+        <h2>Qué se hace público</h2>
+        <p>El ranking muestra el nombre de usuario y estadísticas de juego de cuentas verificadas. Si marcas una partida guardada como pública, otras personas pueden ver su título y contenido junto con el nombre de usuario asociado. Puedes cambiar la visibilidad desde la cuenta.</p>
+
+        <h2>Proveedores</h2>
+        <p>El servicio desplegado usa Render para alojar la aplicación y la base de datos. La aplicación usa la API de Gmail, autorizada por el operador, para enviar códigos de verificación y solicitudes de eliminación. Google procesa las direcciones de correo y el contenido necesario para esos mensajes. Las solicitudes se envían al correo de contacto y no se guardan en la base de datos de la app; el operador puede conservarlas en su buzón mientras las verifica y atiende. Estos proveedores reciben los datos necesarios para prestar sus servicios y los tratan según sus propias condiciones y políticas.</p>
+
+        <h2>Conservación y eliminación</h2>
+        <p>Conservamos los datos de cuenta y las partidas guardadas mientras la cuenta esté activa. Puedes eliminarla desde la app o la web confirmando tu contraseña. Se borran el perfil, correo, sesiones, verificaciones y partidas guardadas de la cuenta. El historial competitivo relacionado puede conservarse sin identificarte: se quita la relación con la cuenta y se reemplaza el nombre por «Jugador eliminado».</p>
+        <p>Una partida en línea en curso debe finalizar antes de eliminar la cuenta. Los requisitos legales o de seguridad pueden exigir conservar ciertos registros durante el tiempo aplicable.</p>
+
+        <h2>Seguridad</h2>
+        <p>Las contraseñas y los tokens de sesión no se almacenan en formato legible. En el servicio publicado, la comunicación se realiza mediante HTTPS. Ninguna medida de seguridad puede garantizar riesgo cero.</p>
+
+        <h2>Contacto</h2>
+        <p>{{PRIVACY_CONTACT}}</p>
+        <p class="legal-links"><a href="/">Volver a Wolfang Dominó</a> <span>·</span> <a href="/account-deletion">Eliminar cuenta</a></p>
+      </article>
+    </main>
+    <footer class="footer">WOLFANG <span>·</span> DOMINÓ</footer>
+  </body>
+</html>

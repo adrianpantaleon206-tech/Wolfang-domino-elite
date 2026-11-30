@@ -1,0 +1,39 @@
+{
+  "name": "wolf-domino-elite",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js",
+    "setup:creator": "node scripts/setup-creator.js",
+    "setup:gmail-oauth": "node scripts/setup-gmail-oauth.js",
+    "test": "node --test",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22 <27"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "google-auth-library": "^11.3.4",
+    "nodemailer": "^10.6.1",
+    "pg": "^8.23.1",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "nodemon": "^3.1.14",
+    "socket.io-client": "^4.8.4"
+  }
+}

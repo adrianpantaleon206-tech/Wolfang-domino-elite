@@ -1,0 +1,12 @@
+{
+  "appId": "com.wolfang.domino",
+  "appName": "Wolfang Dominó",
+  "webDir": "android-web",
+  "server": {
+    "url": "https://wolfang-domino.onrender.com",
+    "cleartext": false,
+    "allowNavigation": [
+      "wolfang-domino.onrender.com"
+    ]
+  }
+}

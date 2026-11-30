@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: wolfang-domino
+    runtime: node
+    plan: free
+    numInstances: 1
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: wolfang-postgres
+          property: connectionString
+      - key: EMAIL_PROVIDER
+        value: gmail-api
+      - key: GMAIL_SENDER_EMAIL
+        value: wolfangpantaleon0@gmail.com
+      - key: GOOGLE_OAUTH_CLIENT_ID
+        sync: false
+      - key: GOOGLE_OAUTH_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_OAUTH_REFRESH_TOKEN
+        sync: false
+      - key: EMAIL_CODE_SECRET
+        generateValue: true
+      - key: PRIVACY_CONTACT_EMAIL
+        value: adrianpantaleon206@gmail.com
+      - key: PRIVACY_OPERATOR_NAME
+        value: Adrian Pantaleon
+      - key: PRIVACY_OPERATOR_COUNTRY
+        value: Venezuela
+
+databases:
+  - name: wolfang-postgres
+    databaseName: wolfang_prod
+    user: wolfang_app
+    plan: free
+    ipAllowList: []

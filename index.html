@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171614">
+    <title>Wolfang | Dominó</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="guest-view">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wolfang inicio">
+        <img class="brand-mark" src="/logo.png" alt="" aria-hidden="true">
+        <span>WOLFANG <small>DOMINÓ</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span id="api-status" class="api-status" aria-live="polite">
+          <span class="api-status-dot"></span>
+          <span id="api-status-text">Comprobando API</span>
+        </span>
+        <span class="local-badge"><span></span><span id="mode-badge-label">MODO LOCAL</span></span>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section id="setup-screen" class="setup-screen is-guest">
+        <div class="intro">
+          <img class="intro-logo" src="/logo.png" alt="Logo de Wolfang Dominó">
+          <p class="eyebrow">DOMINÓ PARA CUATRO</p>
+          <h1>Tu próxima partida empieza aquí.</h1>
+          <p>Entra a la mesa, invita a tu equipo y juega dominó en línea o desde el mismo dispositivo.</p>
+        </div>
+
+        <section class="account-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">WOLFANG · DOMINÓ</p>
+              <h2 id="auth-title">Inicia sesión</h2>
+            </div>
+            <button id="logout-button" class="button button-secondary" type="button" hidden>Cerrar sesión</button>
+          </div>
+          <p id="account-message" class="account-message" aria-live="polite">Inicia sesión o crea una cuenta para entrar a jugar.</p>
+          <form id="auth-form" class="auth-form account-access-form">
+            <label class="auth-field">
+              <span id="auth-identifier-text">Usuario o correo</span>
+              <span class="auth-input-wrap">
+                <svg class="auth-field-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 12a4.25 4.25 0 1 0 0-8.5A4.25 4.25 0 0 0 12 12Zm7.5 8.5v-1.25a6.25 6.25 0 0 0-6.25-6.25h-2.5a6.25 6.25 0 0 0-6.25 6.25v1.25h15Z" />
+                </svg>
+                <input id="auth-username" name="identifier" minlength="3" maxlength="254" autocomplete="username" placeholder="Usuario o correo" required>
+              </span>
+            </label>
+            <label id="auth-email-field" class="auth-field" hidden>
+              <span>Correo</span>
+              <span class="auth-input-wrap">
+                <svg class="auth-field-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3.5 6.5h17v11h-17v-11Zm.5 1 8 6 8-6" />
+                </svg>
+                <input id="auth-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Correo electrónico">
+              </span>
+            </label>
+            <label class="auth-field">
+              <span>Contraseña</span>
+              <span class="auth-input-wrap">
+                <svg class="auth-field-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6.5 10V7.5a5.5 5.5 0 0 1 11 0V10m-13 0h15v11h-15V10Zm7.5 4v3" />
+                </svg>
+                <input id="auth-password" name="password" type="password" minlength="12" maxlength="128" autocomplete="current-password" placeholder="Contraseña" required>
+                <button id="toggle-password-visibility" class="password-visibility-toggle" type="button" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2.5 12s3.25-6 9.5-6 9.5 6 9.5 6-3.25 6-9.5 6-9.5-6-9.5-6Z" />
+                    <circle cx="12" cy="12" r="2.75" />
+                  </svg>
+                </button>
+              </span>
+            </label>
+            <div class="auth-actions">
+              <button id="auth-submit-button" class="button button-primary" type="submit">Iniciar sesión</button>
+              <button id="register-button" class="button button-secondary" type="button">Crear cuenta</button>
+            </div>
+            <button id="forgot-password-button" class="auth-text-button" type="button">¿Olvidaste tu contraseña?</button>
+          </form>
+          <div id="social-auth" class="social-auth">
+            <p class="social-auth-divider"><span></span><span>O continúa con</span><span></span></p>
+            <div class="social-auth-buttons">
+              <a id="google-login-link" class="social-provider-button" aria-disabled="true" tabindex="-1">
+                <span class="social-provider-icon google-provider-icon" aria-hidden="true">G</span>
+                <span>Continuar con Google</span>
+              </a>
+              <a id="facebook-login-link" class="social-provider-button" aria-disabled="true" tabindex="-1">
+                <span class="social-provider-icon facebook-provider-icon" aria-hidden="true">f</span>
+                <span>Continuar con Facebook</span>
+              </a>
+            </div>
+            <p id="social-auth-note" class="social-auth-note" aria-live="polite">Comprobando proveedores disponibles...</p>
+          </div>
+          <form id="password-recovery-request-form" class="auth-form password-recovery-form" hidden>
+            <p class="auth-form-note">Te enviaremos un código de 6 cifras si el correo pertenece a una cuenta verificada.</p>
+            <label>Correo
+              <input id="password-recovery-email" type="email" maxlength="254" autocomplete="email" required>
+            </label>
+            <div class="auth-actions">
+              <button class="button button-primary" type="submit">Enviar código</button>
+              <button id="cancel-password-recovery" class="button button-secondary" type="button">Volver</button>
+            </div>
+          </form>
+          <form id="password-reset-form" class="auth-form password-recovery-form" hidden>
+            <label>Correo
+              <input id="password-reset-email" type="email" maxlength="254" autocomplete="email" readonly required>
+            </label>
+            <label>Código de 6 cifras
+              <input id="password-reset-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+            </label>
+            <label>Nueva contraseña
+              <input id="password-reset-new-password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+            </label>
+            <div class="auth-actions">
+              <button class="button button-primary" type="submit">Cambiar contraseña</button>
+              <button id="resend-password-reset-code" class="button button-secondary" type="button">Reenviar código</button>
+              <button id="cancel-password-reset" class="button button-secondary" type="button">Volver</button>
+            </div>
+          </form>
+          <form id="verification-form" class="auth-form" hidden>
+            <label>Correo
+              <input id="verification-email" type="email" maxlength="254" autocomplete="email" required>
+            </label>
+            <label>Código de 6 cifras
+              <input id="verification-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+            </label>
+            <div class="auth-actions">
+              <button class="button button-primary" type="submit">Confirmar correo</button>
+              <button id="resend-code-button" class="button button-secondary" type="button">Reenviar código</button>
+              <button id="cancel-verification-button" class="button button-secondary" type="button">Volver</button>
+            </div>
+          </form>
+          <form id="account-email-form" class="auth-form" hidden>
+            <label>Correo
+              <input id="account-email" type="email" maxlength="254" autocomplete="email" required>
+            </label>
+            <div class="auth-actions">
+              <button class="button button-primary" type="submit">Mandar código</button>
+            </div>
+          </form>
+          <form id="delete-account-form" class="auth-form delete-account-form" hidden>
+            <p class="delete-account-warning">Eliminar tu cuenta borra tus datos personales y partidas guardadas. El historial competitivo se conserva sin identificarte.</p>
+            <label id="delete-account-password-field">Confirma tu contraseña
+              <input id="delete-account-password" type="password" autocomplete="current-password" required>
+            </label>
+            <p id="delete-account-auth-note" class="delete-account-warning" hidden></p>
+            <label class="delete-account-confirm">
+              <input id="delete-account-confirm" type="checkbox" required>
+              Entiendo que la eliminación es permanente.
+            </label>
+            <div class="auth-actions">
+              <button id="delete-account-button" class="button button-danger" type="submit">Eliminar cuenta</button>
+            </div>
+            <p id="delete-account-message" class="account-message" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="player-stats-card" class="history-card player-stats-card" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PERFIL</p>
+              <h2>Estadísticas del jugador</h2>
+            </div>
+          </div>
+          <div class="player-stat-grid" aria-live="polite">
+            <article class="player-stat"><span>Partidas jugadas</span><strong id="stat-games-played">0</strong></article>
+            <article class="player-stat"><span>Ganadas</span><strong id="stat-wins">0</strong></article>
+            <article class="player-stat"><span>Perdidas</span><strong id="stat-losses">0</strong></article>
+            <article class="player-stat"><span>Empates</span><strong id="stat-draws">0</strong></article>
+            <article class="player-stat"><span>Porcentaje de victorias</span><strong id="stat-win-rate">0%</strong></article>
+            <article class="player-stat"><span>Cholas</span><strong id="stat-cholas">0</strong></article>
+            <article class="player-stat"><span>Zapatos</span><strong id="stat-zapatos">0</strong></article>
+            <article class="player-stat"><span>Rating</span><strong id="stat-rating">1200</strong></article>
+          </div>
+        </section>
+
+        <section class="history-card leaderboard-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">JUGADORES</p>
+              <h2>Ranking público</h2>
+            </div>
+            <button id="refresh-leaderboard-button" class="button button-secondary" type="button">Actualizar</button>
+          </div>
+          <p id="leaderboard-message" class="account-message" aria-live="polite">Cargando ranking...</p>
+          <div id="leaderboard-list" class="leaderboard-list"></div>
+        </section>
+
+        <section id="my-games-card" class="history-card my-games-card" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CUENTA</p>
+              <h2>Mis partidas</h2>
+            </div>
+            <button id="refresh-games-button" class="button button-secondary" type="button">Actualizar</button>
+          </div>
+          <div id="my-games-list" class="my-games-list"></div>
+        </section>
+
+        <section id="game-mode-selection" class="game-mode-selection" hidden>
+          <div class="mode-selection-heading">
+            <div>
+              <p class="eyebrow">ELIGE TU MESA</p>
+              <h2>¿Cómo quieres jugar?</h2>
+              <p>Escoge una modalidad y reúne a tu equipo.</p>
+            </div>
+            <img src="/logo.png" alt="" aria-hidden="true">
+          </div>
+          <div class="game-mode-grid">
+        <form id="setup-form" class="setup-card game-mode-card local-mode-card" hidden>
+          <div class="section-heading mode-card-heading">
+            <img class="mode-card-logo" src="/logo.png" alt="" aria-hidden="true">
+            <div>
+              <p class="eyebrow">MESA LOCAL</p>
+              <h2>Juega en este dispositivo</h2>
+            </div>
+          </div>
+          <p class="mode-card-description">Una mesa para cuatro jugadores. Configura los asientos y juega por turnos.</p>
+
+          <div class="player-fields">
+            <label>Asiento 1 <span>· Pareja A</span>
+              <input name="player1" maxlength="24" value="Jugador 1" autocomplete="off">
+            </label>
+            <label>Asiento 2 <span>· Pareja B</span>
+              <input name="player2" maxlength="24" value="Jugador 2" autocomplete="off">
+            </label>
+            <label>Asiento 3 <span>· Pareja A</span>
+              <input name="player3" maxlength="24" value="Jugador 3" autocomplete="off">
+            </label>
+            <label>Asiento 4 <span>· Pareja B</span>
+              <input name="player4" maxlength="24" value="Jugador 4" autocomplete="off">
+            </label>
+          </div>
+
+          <label class="target-field" for="target-score">
+            Jugar a
+            <select id="target-score" name="target">
+              <option value="50">50 puntos</option>
+              <option value="100" selected>100 puntos</option>
+              <option value="120">120 puntos</option>
+              <option value="150">150 puntos</option>
+              <option value="200">200 puntos (se cuentan todas las fichas)</option>
+            </select>
+          </label>
+
+          <label class="target-field" for="time-control">
+            Tiempo de partida
+            <select id="time-control" name="timeControl">
+              <option value="300">5 minutos</option>
+              <option value="600">10 minutos</option>
+              <option value="900">15 minutos</option>
+              <option value="1200">20 minutos</option>
+              <option value="1800">30 minutos</option>
+              <option value="2700">45 minutos</option>
+              <option value="3600">60 minutos</option>
+            </select>
+          </label>
+
+          <label class="target-field" for="player-side">
+            Mi equipo
+            <select id="player-side" name="playerSide">
+              <option value="A">Equipo A (jugadores 1 y 3)</option>
+              <option value="B">Equipo B (jugadores 2 y 4)</option>
+            </select>
+          </label>
+
+          <div class="rules-note">
+            <span class="rules-icon" aria-hidden="true">i</span>
+            <p>Cada quien recibe 7 fichas. Abre quien tiene la más alta y se juega hacia la derecha. Hay 20 segundos por turno. Si se acaba el tiempo, gana quien tenga más puntos; si empatan, la partida queda empatada.</p>
+          </div>
+
+          <button class="button button-primary button-wide" type="submit">Empezar partida local</button>
+        </form>
+
+        <section class="online-card game-mode-card online-mode-card">
+          <div class="section-heading mode-card-heading">
+            <img class="mode-card-logo" src="/logo.png" alt="" aria-hidden="true">
+            <div>
+              <p class="eyebrow">JUEGA EN LÍNEA</p>
+              <h2>Comparte la mesa</h2>
+            </div>
+          </div>
+          <p class="mode-card-description">Encuentra jugadores o invita a tres personas con un código privado.</p>
+          <p id="online-message" class="account-message" aria-live="polite">Entra a tu cuenta y confirma tu correo para jugar en línea.</p>
+          <div class="online-controls">
+            <button id="quick-match-button" class="button button-primary" type="button" disabled>Buscar mesa pública</button>
+            <button id="create-room-button" class="button button-secondary" type="button" disabled>Crear sala privada</button>
+            <div class="join-room-controls">
+              <label for="room-code-input">Código para entrar
+                <input id="room-code-input" maxlength="6" autocomplete="off" placeholder="ABC234">
+              </label>
+              <button id="join-room-button" class="button button-secondary" type="button" disabled>Unirme</button>
+            </div>
+            <button id="cancel-matchmaking-button" class="button button-secondary" type="button" hidden>Dejar de buscar</button>
+          </div>
+          <div id="online-room-status" class="online-room-status" hidden>
+            <p class="room-code-line">Comparte este código: <strong id="room-code-display"></strong></p>
+            <ol id="online-player-list" class="online-player-list"></ol>
+            <button id="leave-room-button" class="button button-secondary" type="button">Salir de la mesa</button>
+          </div>
+        </section>
+
+          </div>
+          <p class="setup-footnote">Se juega en pareja: 1 y 3 contra 2 y 4.</p>
+        </section>
+      </section>
+
+      <section id="game-screen" class="game-screen" hidden>
+        <div class="game-heading">
+          <div>
+            <p id="game-mode-label" class="eyebrow">WOLFANG · MESA LOCAL</p>
+            <h1>En juego</h1>
+          </div>
+          <div class="game-heading-actions">
+            <div id="total-clock" class="match-clock total-clock" aria-label="Tiempo total restante" hidden>
+              <span class="clock-icon" aria-hidden="true"></span>
+              <strong id="total-timer-text">05:00</strong>
+            </div>
+            <div id="match-clock" class="match-clock" aria-label="Tiempo de turno" hidden>
+              <span class="clock-icon" aria-hidden="true"></span>
+              <strong id="timer-text">20</strong><small>s</small>
+            </div>
+            <button id="new-game-button" class="button button-secondary" type="button">Nueva partida</button>
+          </div>
+        </div>
+
+        <section class="scoreboard" aria-label="Marcador">
+          <article class="team-score team-a">
+            <div class="team-title"><span class="team-dot"></span><span>PAREJA A</span></div>
+            <div class="score-line"><strong id="score-a">0</strong><span>puntos</span></div>
+            <p><span id="wins-a">0</span> manos ganadas</p>
+          </article>
+          <div class="score-divider">
+            <span id="target-label">A 100</span>
+            <span class="versus">VS</span>
+          </div>
+          <article class="team-score team-b">
+            <div class="team-title"><span class="team-dot"></span><span>PAREJA B</span></div>
+            <div class="score-line"><strong id="score-b">0</strong><span>puntos</span></div>
+            <p><span id="wins-b">0</span> manos ganadas</p>
+          </article>
+        </section>
+
+        <section class="table-card">
+          <div class="table-topline">
+            <span id="round-label">MANO 1</span>
+            <span id="table-status" aria-live="polite">Repartiendo…</span>
+          </div>
+
+          <div class="domino-table">
+            <div id="seat-2" class="seat seat-top"></div>
+            <div id="seat-3" class="seat seat-left"></div>
+            <div class="board-wrap">
+              <div id="board" class="board" aria-label="Fichas jugadas"></div>
+              <p id="board-empty" class="board-empty" hidden>La mesa está lista</p>
+            </div>
+            <div id="seat-1" class="seat seat-right"></div>
+            <div id="seat-0" class="seat seat-bottom"></div>
+          </div>
+
+          <section id="play-panel" class="turn-panel play-panel" hidden>
+            <div class="play-heading">
+              <div>
+                <p class="eyebrow">JUEGA TU FICHA</p>
+                <h2 id="active-name"></h2>
+              </div>
+            </div>
+            <div class="timer-track"><div id="timer-fill"></div></div>
+            <p id="play-instruction" class="play-instruction">Elige una ficha.</p>
+            <div id="player-hand" class="player-hand" aria-label="Tu mano"></div>
+            <div id="placement-actions" class="placement-actions" hidden>
+              <span>¿De qué lado va?</span>
+              <button id="place-left" class="button button-secondary" type="button">← Izquierda</button>
+              <button id="place-right" class="button button-secondary" type="button">Derecha →</button>
+              <button id="cancel-selection" class="text-button" type="button">Cancelar</button>
+            </div>
+          </section>
+
+          <section id="blocked-panel" class="blocked-panel" hidden>
+            <div>
+              <p class="eyebrow">MESA TRANCADA</p>
+              <h2>Se cerró la mano</h2>
+              <p>Gana el equipo que tenga menos puntos en sus fichas. Contamos en <strong id="block-timer">60</strong> segundos.</p>
+            </div>
+            <button id="resolve-block-button" class="button button-primary" type="button">Contar puntos ahora</button>
+          </section>
+
+          <section id="result-panel" class="result-panel" hidden aria-live="polite">
+            <p class="eyebrow">FIN DE LA PARTIDA</p>
+            <h2 id="result-title"></h2>
+            <p id="result-description"></p>
+            <div id="save-game-controls" class="save-game-controls" hidden>
+              <label for="save-game-title">Nombre de la partida
+                <input id="save-game-title" maxlength="120" value="Mi mejor partida">
+              </label>
+              <label for="save-game-visibility">Visibilidad
+                <select id="save-game-visibility">
+                  <option value="false">Privada (solo tú)</option>
+                  <option value="true">Pública (todos pueden verla)</option>
+                </select>
+              </label>
+              <button id="save-game-button" class="button button-secondary" type="button">Guardar partida</button>
+              <p id="save-game-message" class="account-message" aria-live="polite"></p>
+            </div>
+            <button id="result-new-game" class="button button-primary" type="button">Jugar otra vez</button>
+          </section>
+        </section>
+
+        <section class="history-card">
+          <section id="sito-panel" class="sito-panel" hidden aria-labelledby="sito-title" aria-live="polite">
+            <div class="section-heading sito-heading">
+              <div>
+                <p class="eyebrow">ANÁLISIS DE DOMINÓ</p>
+                <h2 id="sito-title">SITO</h2>
+              </div>
+              <span class="sito-engine-state">SITO todavía está aprendiendo</span>
+            </div>
+            <div class="sito-feedback">
+              <span id="sito-grade" class="sito-grade">Listo</span>
+              <div class="sito-copy">
+                <p id="sito-last-move" class="sito-last-move">SITO analizará tus jugadas locales.</p>
+                <p id="sito-recommendation" class="sito-recommendation"></p>
+                <p id="sito-reason" class="sito-reason"></p>
+              </div>
+            </div>
+            <p class="sito-disclaimer">SITO mira las fichas que puede ver. No conoce las de los demás y a veces se puede equivocar.</p>
+          </section>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">REGISTRO</p>
+              <h2>Últimas jugadas</h2>
+            </div>
+          </div>
+          <ol id="move-log" class="move-log"></ol>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="/privacy">Política de privacidad</a>
+        <a href="/account-deletion">Eliminar cuenta</a>
+      </div>
+      <p>WOLFANG <span>·</span> DOMINÓ</p>
+    </footer>
+    <script src="client/domino.js"></script>
+    <script src="client/sito.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
