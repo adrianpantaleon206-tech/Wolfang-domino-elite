@@ -53,3 +53,13 @@ wolfang/
 │   ├── .env.example       # Plantilla de variables de entorno
 │   └── package.json
 └── README.md              # Documentación principal
+
+PORT=3000
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=tu_contraseña
+DB_NAME=wolfang_db
+# O si usas URL única de conexión:
+DATABASE_URL=postgresql://usuario:password@localhost:5432/wolfang_db
+JWT_SECRET=tu_clave_secreta
